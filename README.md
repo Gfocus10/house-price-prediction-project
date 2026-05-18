@@ -1,5 +1,3 @@
-Copy and paste this directly into your `README.md` file:
-
 ````markdown
 # 🏡 House Price Prediction using Machine Learning
 
@@ -7,14 +5,15 @@ Copy and paste this directly into your `README.md` file:
 
 This project is an end-to-end machine learning regression system developed to predict house prices based on property features such as living area, location, house condition, and structural attributes.
 
-The project covers the complete machine learning workflow including:
+The project demonstrates the complete machine learning workflow including:
 
-- Data cleaning
+- Data cleaning and preprocessing
 - Exploratory Data Analysis (EDA)
 - Feature engineering
 - Model training and evaluation
 - Hyperparameter tuning
 - Feature importance analysis
+- Model serialization for future deployment
 
 The final model achieved strong predictive performance using ensemble learning techniques.
 
@@ -28,7 +27,7 @@ The objective of this project is to build a reliable machine learning model capa
 
 # 📊 Dataset Description
 
-The dataset contains housing information such as:
+The dataset contains housing-related information such as:
 
 - Square footage of living area
 - Lot size
@@ -38,29 +37,34 @@ The dataset contains housing information such as:
 - Property condition and view rating
 - House sale price (target variable)
 
+The project includes multiple dataset versions representing different preprocessing stages.
+
 ---
 
 # ⚙️ Data Preprocessing
 
-Several preprocessing techniques were applied to improve model performance and data quality:
+Several preprocessing and cleaning techniques were applied to improve model performance and data quality:
 
 - Removed invalid target values (`price = 0`)
 - Removed extreme outliers from the target variable
 - Applied log transformation to reduce skewness in house prices
 - Ensured all features were numeric and model-ready
-- Split dataset into training and testing sets
+- Performed train-test splitting for evaluation
+
+These preprocessing steps significantly improved model performance and stability.
 
 ---
 
 # 📈 Exploratory Data Analysis (EDA)
 
 Exploratory analysis was performed to understand:
-- Distribution of house prices
-- Correlation between features
-- Impact of outliers
-- Feature relationships and trends
 
-Visualization libraries such as Matplotlib and Seaborn were used for analysis.
+- Distribution of house prices
+- Feature correlations
+- Outlier impact
+- Relationship between features and target variable
+
+Visualization libraries such as Matplotlib and Seaborn were used throughout the analysis process.
 
 ---
 
@@ -141,18 +145,20 @@ The model identified living area and location-related features as the strongest 
 ```bash
 house-price-prediction/
 │
-├── data/
-│   └── housing_data.csv
+├── README.md
+├── requirements.txt
 │
-├── notebooks/
-│   └── house_price_prediction.ipynb
+├── data/
+│   ├── data.csv
+│   ├── cleaned-house-price-prediction.csv
+│   ├── extremely-cleaned-house-price-prediction.csv
+│   └── output.csv
 │
 ├── models/
 │   └── house_price_model.pkl
 │
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── notebooks/
+│   └── house_price.ipynb
 ```
 
 ---
@@ -203,20 +209,31 @@ The following evaluation metrics were used:
 
 ---
 
+# 💾 Saved Model
+
+The trained machine learning model was saved using Joblib and can be found inside the `models/` directory.
+
+```python
+import joblib
+
+model = joblib.load("models/house_price_model.pkl")
+```
+
+---
+
 # 🔮 Future Improvements
 
 Possible future improvements include:
 
 - Deploying the model using Streamlit or Flask
 - Adding geospatial analysis features
-- Testing XGBoost and LightGBM models
-- Creating a production-ready ML pipeline
+- Testing advanced boosting algorithms such as XGBoost and LightGBM
+- Building a production-ready ML pipeline
 
 ---
 
 # 👨‍💻 Author
 
 Jubril Adekunle
-
----
 ````
+
