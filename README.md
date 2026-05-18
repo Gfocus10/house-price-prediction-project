@@ -5,7 +5,6 @@ A machine learning regression project focused on predicting residential property
 
 The final model was built using ensemble learning techniques and achieved strong predictive performance on unseen test data.
 
----
 
 ## Project Overview
 
@@ -21,27 +20,30 @@ The goal of this project is to develop a reliable regression model capable of es
 
 The project also focuses heavily on data preprocessing and model optimization to improve predictive accuracy and generalization.
 
----
 
 ## Dataset
 
 The dataset contains residential housing records with multiple numerical and categorical features describing the properties.
 
 ### Target Variable
-- `price`
+- price
 
 ### Example Features
-- `sqft_living`
-- `sqft_lot`
-- `bathrooms`
-- `floors`
-- `condition`
-- `view`
-- `city`
-- `statezip`
-- `yr_built`
-
----
+- bedrooms
+- bathrooms
+- sqft_living
+- sqft_lot
+- floors
+- waterfront
+- view
+- condition
+- sqft_above
+- sqft_basement
+- yr_built
+- yr_renovated
+- city
+- statezip
+- saleYear
 
 ## Data Preprocessing
 
@@ -69,8 +71,6 @@ Several preprocessing and cleaning steps were performed before model training:
 - Split data into training and testing sets
 - Ensured all features were numerical before model training
 
----
-
 ## Exploratory Data Analysis
 
 Exploratory analysis was carried out to better understand the dataset and feature relationships.
@@ -84,8 +84,6 @@ The analysis included:
 
 Libraries used:
 - Matplotlib
-
----
 
 ## Machine Learning Models
 
@@ -118,32 +116,27 @@ Performance on test data:
 
 The model demonstrated strong generalization performance and outperformed other regression algorithms evaluated during experimentation.
 
----
 
 ## Feature Importance
 
 Feature importance analysis revealed that the most influential variables were:
 
-- `sqft_living`
-- `statezip`
-- `city`
-- `yr_built`
-- `sqft_lot`
-- `bathrooms`
-- `condition`
+- sqft_living
+- statezip
+- city
+- yr_built
+- sqft_lot
+- bathrooms
+- condition
 
 The model identified property size and location-related features as the strongest determinants of house prices.
-
----
 
 ## Key Insights
 
 - Living area size had the strongest influence on house price prediction
 - Location-related features significantly impacted property value
 - Ensemble models outperformed traditional linear models
-- Proper preprocessing and outlier handling substantially improved model performance
-
----
+- Proper preprocessing and outlier handling substantially improved model performanc
 
 ## Technologies Used
 
@@ -156,7 +149,6 @@ The model identified property size and location-related features as the stronges
 - Joblib
 - Jupyter Notebook
 
----
 
 ## Project Structure
 
@@ -179,7 +171,6 @@ house-price-prediction/
 │   └── house_price.ipynb
 ```
 
----
 
 ## Installation
 
@@ -207,8 +198,6 @@ Launch Jupyter Notebook:
 jupyter notebook
 ```
 
----
-
 ## Model Serialization
 
 The trained model was saved using Joblib:
@@ -219,8 +208,6 @@ import joblib
 model = joblib.load("models/house_price_model.pkl")
 ```
 
----
-
 ## Future Improvements
 
 Potential improvements for future versions of the project include:
@@ -229,8 +216,6 @@ Potential improvements for future versions of the project include:
 - Integration of advanced boosting models such as XGBoost and LightGBM
 - Addition of geospatial and neighborhood-based features
 - Development of a complete production ML pipeline
-
----
 
 ## Author
 
