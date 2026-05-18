@@ -1,90 +1,98 @@
 ````markdown
-# 🏡 House Price Prediction using Machine Learning
+# House Price Prediction using Machine Learning
 
-## 📌 Project Overview
+A machine learning regression project focused on predicting residential property prices using structured housing data. The project covers the complete machine learning workflow from data preprocessing and exploratory analysis to model training, hyperparameter tuning, and evaluation.
 
-This project is an end-to-end machine learning regression system developed to predict house prices based on property features such as living area, location, house condition, and structural attributes.
-
-The project demonstrates the complete machine learning workflow including:
-
-- Data cleaning and preprocessing
-- Exploratory Data Analysis (EDA)
-- Feature engineering
-- Model training and evaluation
-- Hyperparameter tuning
-- Feature importance analysis
-- Model serialization for future deployment
-
-The final model achieved strong predictive performance using ensemble learning techniques.
+The final model was built using ensemble learning techniques and achieved strong predictive performance on unseen test data.
 
 ---
 
-# 🎯 Project Objective
+## Project Overview
 
-The objective of this project is to build a reliable machine learning model capable of accurately predicting house prices using historical housing data and property-related features.
+The goal of this project is to develop a reliable regression model capable of estimating house prices based on property-related features such as:
 
----
-
-# 📊 Dataset Description
-
-The dataset contains housing-related information such as:
-
-- Square footage of living area
+- Living area size
 - Lot size
 - Number of bathrooms
-- City and zip code
+- Property condition
+- Location information
 - Year built
-- Property condition and view rating
-- House sale price (target variable)
+- View rating
 
-The project includes multiple dataset versions representing different preprocessing stages.
+The project also focuses heavily on data preprocessing and model optimization to improve predictive accuracy and generalization.
 
 ---
 
-# ⚙️ Data Preprocessing
+## Dataset
 
-Several preprocessing and cleaning techniques were applied to improve model performance and data quality:
+The dataset contains residential housing records with multiple numerical and categorical features describing the properties.
 
+### Target Variable
+- `price`
+
+### Example Features
+- `sqft_living`
+- `sqft_lot`
+- `bathrooms`
+- `floors`
+- `condition`
+- `view`
+- `city`
+- `statezip`
+- `yr_built`
+
+---
+
+## Data Preprocessing
+
+Several preprocessing and cleaning steps were performed before model training:
+
+### Data Cleaning
+- Removed duplicate records
+- Checked and handled missing values
 - Removed invalid target values (`price = 0`)
-- Removed extreme outliers from the target variable
-- Applied log transformation to reduce skewness in house prices
-- Ensured all features were numeric and model-ready
-- Performed train-test splitting for evaluation
+- Corrected inconsistent data types
 
-These preprocessing steps significantly improved model performance and stability.
+### Feature Engineering
+- Extracted date-related features
+- Converted categorical variables into numerical format
+- Prepared model-ready feature matrix
 
----
+### Outlier Handling
+- Identified extreme outliers in the target variable
+- Removed unusually large house prices using quantile-based filtering
 
-# 📈 Exploratory Data Analysis (EDA)
+### Target Transformation
+- Applied log transformation to the target variable to reduce skewness and stabilize variance
 
-Exploratory analysis was performed to understand:
-
-- Distribution of house prices
-- Feature correlations
-- Outlier impact
-- Relationship between features and target variable
-
-Visualization libraries such as Matplotlib and Seaborn were used throughout the analysis process.
+### Data Preparation
+- Split data into training and testing sets
+- Ensured all features were numerical before model training
 
 ---
 
-# 🤖 Machine Learning Models Used
+## Exploratory Data Analysis
+
+Exploratory analysis was carried out to better understand the dataset and feature relationships.
+
+The analysis included:
+- Distribution analysis
+- Correlation analysis
+- Feature importance evaluation
+- Outlier visualization
+- Target variable inspection
+
+Libraries used:
+- Matplotlib
+
+---
+
+## Machine Learning Models
 
 The following regression algorithms were trained and evaluated:
 
-- Linear Regression
-- Ridge Regression
-- Lasso Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-- Gradient Boosting Regressor
-
----
-
-# 🏆 Model Performance
-
 | Model | R² Score |
-|------|----------|
+|---|---|
 | Linear Regression | ~0.55 |
 | Ridge Regression | ~0.55 |
 | Lasso Regression | ~0.48 |
@@ -94,17 +102,27 @@ The following regression algorithms were trained and evaluated:
 
 ---
 
-# 🥇 Best Performing Model
+## Best Performing Model
 
-The **Gradient Boosting Regressor** achieved the best overall performance with an R² score of approximately **0.80** on the test dataset.
+The final selected model was:
 
-This indicates that the model explains about **80% of the variance** in house prices.
+### Gradient Boosting Regressor
+
+Performance on test data:
+
+| Metric | Score |
+|---|---|
+| R² Score | ~0.80 |
+| MAE | ~0.16 |
+| RMSLE | ~0.016 |
+
+The model demonstrated strong generalization performance and outperformed other regression algorithms evaluated during experimentation.
 
 ---
 
-# 📊 Feature Importance Analysis
+## Feature Importance
 
-Feature importance analysis showed that the following features had the greatest impact on house price prediction:
+Feature importance analysis revealed that the most influential variables were:
 
 - `sqft_living`
 - `statezip`
@@ -114,20 +132,20 @@ Feature importance analysis showed that the following features had the greatest 
 - `bathrooms`
 - `condition`
 
-The model identified living area and location-related features as the strongest predictors of housing prices.
+The model identified property size and location-related features as the strongest determinants of house prices.
 
 ---
 
-# 🧠 Key Insights
+## Key Insights
 
-- Larger living areas strongly increase house prices
-- Location significantly influences property value
+- Living area size had the strongest influence on house price prediction
+- Location-related features significantly impacted property value
 - Ensemble models outperformed traditional linear models
-- Proper data cleaning and outlier handling greatly improved model performance
+- Proper preprocessing and outlier handling substantially improved model performance
 
 ---
 
-# 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Pandas
@@ -140,7 +158,7 @@ The model identified living area and location-related features as the strongest 
 
 ---
 
-# 📁 Project Structure
+## Project Structure
 
 ```bash
 house-price-prediction/
@@ -163,55 +181,37 @@ house-price-prediction/
 
 ---
 
-# 🚀 Installation and Usage
+## Installation
 
-## 1. Clone the Repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/yourusername/house-price-prediction.git
 ```
 
----
-
-## 2. Navigate to Project Directory
+Move into the project directory:
 
 ```bash
 cd house-price-prediction
 ```
 
----
-
-## 3. Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## 4. Run Jupyter Notebook
+Launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-Open the notebook file inside the `notebooks/` directory to explore the project.
-
 ---
 
-# 📌 Evaluation Metrics
+## Model Serialization
 
-The following evaluation metrics were used:
-
-- Mean Absolute Error (MAE)
-- Root Mean Squared Log Error (RMSLE)
-- R² Score
-
----
-
-# 💾 Saved Model
-
-The trained machine learning model was saved using Joblib and can be found inside the `models/` directory.
+The trained model was saved using Joblib:
 
 ```python
 import joblib
@@ -221,19 +221,20 @@ model = joblib.load("models/house_price_model.pkl")
 
 ---
 
-# 🔮 Future Improvements
+## Future Improvements
 
-Possible future improvements include:
+Potential improvements for future versions of the project include:
 
-- Deploying the model using Streamlit or Flask
-- Adding geospatial analysis features
-- Testing advanced boosting algorithms such as XGBoost and LightGBM
-- Building a production-ready ML pipeline
+- Deployment with Streamlit or Flask
+- Integration of advanced boosting models such as XGBoost and LightGBM
+- Addition of geospatial and neighborhood-based features
+- Development of a complete production ML pipeline
 
 ---
 
-# 👨‍💻 Author
+## Author
 
 Jubril Adekunle
 ````
+
 
