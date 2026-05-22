@@ -1,5 +1,5 @@
 ````markdown
-House Price Prediction using Machine Learning
+# House Price Prediction using Machine Learning
 
 A machine learning regression project focused on predicting residential property prices using structured housing data. The project covers the complete machine learning workflow from data preprocessing and exploratory analysis to model training, hyperparameter tuning, and evaluation.
 
